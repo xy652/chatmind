@@ -1,0 +1,45 @@
+spring:
+  application:
+    name: chatmind
+
+  # -------------------- 数据源配置 --------------------
+  datasource:
+    url: jdbc:postgresql://localhost:5432/chatmind
+    username: postgres
+    password: 123456
+    driver-class-name: org.postgresql.Driver
+
+  # -------------------- 邮件发送配置 --------------------
+  mail:
+    host: smtp.qq.com
+    port: 587
+    username: XXXXXXX
+    password: password
+    default-encoding: UTF-8
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+            required: true
+
+  # -------------------- Spring AI 大模型配置 --------------------
+  ai:
+    deepseek:
+      api-key: SSSSSSS
+      base-url: https://api.deepseek.com
+      chat:
+        options:
+          model: deepseek-v4-flash
+
+ # -------------------- MyBatis 配置 --------------------
+mybatis:
+  type-aliases-package: com.example.chatmind.model.entity  # 实体类别名包路径，简化 XML 中的 resultType 书写
+  mapper-locations: classpath:mapper/*.xml                 # Mapper XML 文件位置，支持通配符
+  type-handlers-package: com.kama.chatmind.typehandler    # 自定义类型处理器包路径
+
+# -------------------- 自定义业务配置 --------------------
+document:
+  storage:
+    base-path: ./data/documents  # 文档存储根路径（相对路径，位于应用工作目录下的 data/documents 目录）
