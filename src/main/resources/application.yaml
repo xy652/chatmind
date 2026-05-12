@@ -37,7 +37,7 @@ spring:
 mybatis:
   type-aliases-package: com.example.chatmind.model.entity  # 实体类别名包路径，简化 XML 中的 resultType 书写
   mapper-locations: classpath:mapper/*.xml                 # Mapper XML 文件位置，支持通配符
-  type-handlers-package: com.kama.chatmind.typehandler    # 自定义类型处理器包路径
+  type-handlers-package: com.example.chatmind.typehandler    # 自定义类型处理器包路径
 
 # -------------------- 自定义业务配置 --------------------
 document:
